@@ -169,14 +169,14 @@ def run_storage_benchmark(
                     "SELECT id, external_customer_id, payload->>'contract_type', "
                     "(payload->>'monthly_charges')::numeric "
                     "FROM customers_jsonb_raw "
-                    "WHERE payload @> jsonb_build_object('external_customer_id', :ext_id)",
+                    "WHERE payload @> jsonb_build_object('external_customer_id', CAST(:ext_id AS text))",
                     {"ext_id": sample_ext_id},
                 ),
                 "jsonb_gin": (
                     "SELECT id, external_customer_id, payload->>'contract_type', "
                     "(payload->>'monthly_charges')::numeric "
                     "FROM customers_jsonb_gin "
-                    "WHERE payload @> jsonb_build_object('external_customer_id', :ext_id)",
+                    "WHERE payload @> jsonb_build_object('external_customer_id', CAST(:ext_id AS text))",
                     {"ext_id": sample_ext_id},
                 ),
             },

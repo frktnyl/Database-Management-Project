@@ -16,6 +16,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY alembic.ini ./
 COPY alembic ./alembic
 COPY src ./src
+COPY tests ./tests
 
 RUN mkdir -p /app/models /app/data/raw
 
