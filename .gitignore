@@ -26,3 +26,6 @@ models/*.joblib
 .DS_Store
 .vscode/
 .idea/
+
+# Local Report Exports
+*.docx
